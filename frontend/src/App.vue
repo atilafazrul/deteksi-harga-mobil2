@@ -451,116 +451,71 @@
         </div>
       </div>
 
-      <!-- Main Split Section: #1 Vehicle Recommendation with Studio Image + Ensemble Model Consensus -->
-      <div class="split-grid">
-        <!-- Left: Featured Vehicle Card with Studio Car Picture -->
-        <div class="surface-card">
-          <div class="surface-header">
-            <div class="surface-title">Unit Rekomendasi Utama Sesuai Plafon Harga &amp; Domisili</div>
-            <span class="status-pill" :class="result.best_recommendation.badge_type">
-              {{ result.best_recommendation.affordability_badge }}
-            </span>
-          </div>
-          <div class="surface-body">
-            <!-- Hero Car Visual + Title -->
-            <div class="hero-car-showcase">
-              <div class="hero-car-img-frame">
-                <img
-                  :src="getCarImageUrl(result.best_recommendation.model)"
-                  :alt="result.best_recommendation.model"
-                />
-              </div>
-              <div>
-                <div class="display-font" style="font-size: 0.78rem; font-weight: 800; color: #2563EB; text-transform: uppercase; letter-spacing: 0.04em;">
-                  {{ result.best_recommendation.company }} • Segmen {{ result.best_recommendation.brand_tier }}
-                </div>
-                <h2 class="display-font" style="font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em; margin-top: 0.1rem;">
-                  {{ result.best_recommendation.company }} {{ result.best_recommendation.model }}
-                </h2>
-                <div style="font-size: 0.85rem; color: var(--text-500); margin: 0.25rem 0 0.75rem 0;">
-                  {{ result.best_recommendation.body_style }} • Transmisi {{ result.best_recommendation.transmission }} • Mesin {{ result.best_recommendation.engine }} ({{ result.best_recommendation.powertrain_type }})
-                </div>
-                <div style="font-size: 0.74rem; color: var(--text-500);">Harga Resmi OTR</div>
-                <div class="mono" style="font-size: 1.48rem; font-weight: 800; color: #1D4ED8;">
-                  {{ formatIDR(result.best_recommendation.price_idr) }}
-                </div>
-              </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%); padding: 1rem; border-radius: 10px; border: 1px solid #BAE6FD; margin-bottom: 1.15rem;">
-              <div>
-                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Uang Muka (DP {{ result.price_detection.dp_percent }}%)</div>
-                <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
-                  {{ formatIDR(result.best_recommendation.dp_idr) }}
-                </div>
-              </div>
-              <div>
-                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Pokok Pembiayaan</div>
-                <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
-                  {{ formatIDR(result.best_recommendation.loan_principal_idr) }}
-                </div>
-              </div>
-              <div>
-                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Angsuran ({{ result.price_detection.tenor_months }} Bulan)</div>
-                <div class="mono" style="font-size: 1.04rem; font-weight: 800; color: #1D4ED8; margin-top: 0.15rem;">
-                  {{ formatIDR(result.best_recommendation.monthly_installment_idr) }}/bln
-                </div>
-              </div>
-            </div>
-
-            <!-- Regional Market Context for Selected City/Province -->
-            <div v-if="result.regional_context" style="border-top: 1px solid #E2E8F0; padding-top: 1rem;">
-              <div class="display-font" style="font-size: 0.84rem; font-weight: 800; margin-bottom: 0.45rem;">
-                Informasi Pasar Daerah: {{ result.regional_context.city }}, {{ result.regional_context.province }}
-              </div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.82rem; color: var(--text-700);">
-                <div>• Jaringan Dealer: <strong>{{ result.regional_context.primary_dealer }}</strong></div>
-                <div>• Rata-rata Harga Mobil Daerah: <strong class="mono">{{ formatIDR(result.regional_context.avg_vehicle_price_idr) }}</strong></div>
-                <div>• Mobil Terpopuler Daerah: <strong>{{ result.regional_context.top_brand }} {{ result.regional_context.top_model }}</strong></div>
-                <div>• Tren Pembelian Kredit Daerah: <strong class="mono">{{ (result.regional_context.credit_share * 100).toFixed(1) }}% Pembeli</strong></div>
-              </div>
-            </div>
-          </div>
+      <!-- Main Featured Section: #1 Vehicle Recommendation with Real Photo -->
+      <div class="surface-card" style="margin-bottom: 1.5rem;">
+        <div class="surface-header">
+          <div class="surface-title">Unit Rekomendasi Utama Sesuai Plafon Harga &amp; Domisili</div>
+          <span class="status-pill" :class="result.best_recommendation.badge_type">
+            {{ result.best_recommendation.affordability_badge }}
+          </span>
         </div>
-
-        <!-- Right: 4-Algorithm Ensemble Scoring (CatBoost, XGBoost, Random Forest, Logistic Regression) -->
-        <div class="surface-card">
-          <div class="surface-header">
-            <div class="surface-title">Prediksi Skema Pembayaran (Ensemble Learning)</div>
-            <span class="profile-chip">4 Model Komparatif</span>
-          </div>
-          <div class="surface-body">
-            <p style="font-size: 0.82rem; color: var(--text-500); margin-bottom: 1.05rem;">
-              Perbandingan probabilitas rekomendasi pembiayaan berdasarkan evaluasi 4 algoritma pada profil Anda:
-            </p>
-
-            <div
-              v-for="(pred, algName) in result.model_predictions"
-              :key="algName"
-              style="margin-bottom: 1rem;"
-            >
-              <div style="display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 700; margin-bottom: 0.32rem;">
-                <span class="display-font">{{ algName }}</span>
-                <span class="mono">{{ pred.credit_prob }}% Kredit • {{ pred.cash_prob }}% Tunai</span>
+        <div class="surface-body">
+          <!-- Hero Car Visual + Title -->
+          <div class="hero-car-showcase">
+            <div class="hero-car-img-frame">
+              <img
+                :src="getCarImageUrl(result.best_recommendation.model)"
+                :alt="result.best_recommendation.model"
+              />
+            </div>
+            <div>
+              <div class="display-font" style="font-size: 0.78rem; font-weight: 800; color: #2563EB; text-transform: uppercase; letter-spacing: 0.04em;">
+                {{ result.best_recommendation.company }} • Segmen {{ result.best_recommendation.brand_tier }}
               </div>
-              <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 99px; overflow: hidden;">
-                <div
-                  style="height: 100%; background: linear-gradient(90deg, #1D4ED8 0%, #06B6D4 100%); border-radius: 99px;"
-                  :style="{ width: pred.credit_prob + '%' }"
-                ></div>
+              <h2 class="display-font" style="font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em; margin-top: 0.1rem;">
+                {{ result.best_recommendation.company }} {{ result.best_recommendation.model }}
+              </h2>
+              <div style="font-size: 0.85rem; color: var(--text-500); margin: 0.25rem 0 0.75rem 0;">
+                {{ result.best_recommendation.body_style }} • Transmisi {{ result.best_recommendation.transmission }} • Mesin {{ result.best_recommendation.engine }} ({{ result.best_recommendation.powertrain_type }})
+              </div>
+              <div style="font-size: 0.74rem; color: var(--text-500);">Harga Resmi OTR</div>
+              <div class="mono" style="font-size: 1.48rem; font-weight: 800; color: #1D4ED8;">
+                {{ formatIDR(result.best_recommendation.price_idr) }}
               </div>
             </div>
+          </div>
 
-            <div style="margin-top: 1.25rem; padding: 1.05rem; background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%); border: 1px solid #BFDBFE; border-radius: 10px;">
-              <div class="display-font" style="font-size: 0.74rem; font-weight: 800; color: #1E40AF; text-transform: uppercase;">
-                Profil Klaster Konsumen ({{ result.persona.name }})
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%); padding: 1rem; border-radius: 10px; border: 1px solid #BAE6FD; margin-bottom: 1.15rem;">
+            <div>
+              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Uang Muka (DP {{ result.price_detection.dp_percent }}%)</div>
+              <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
+                {{ formatIDR(result.best_recommendation.dp_idr) }}
               </div>
-              <div style="font-size: 0.82rem; color: var(--text-700); margin-top: 0.35rem;">
-                {{ result.persona.description }}
+            </div>
+            <div>
+              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Pokok Pembiayaan</div>
+              <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
+                {{ formatIDR(result.best_recommendation.loan_principal_idr) }}
               </div>
-              <div class="display-font" style="font-size: 0.82rem; font-weight: 800; color: #1D4ED8; margin-top: 0.5rem;">
-                Strategi Pembiayaan: {{ result.persona.recommended_scheme }}
+            </div>
+            <div>
+              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Angsuran ({{ result.price_detection.tenor_months }} Bulan)</div>
+              <div class="mono" style="font-size: 1.04rem; font-weight: 800; color: #1D4ED8; margin-top: 0.15rem;">
+                {{ formatIDR(result.best_recommendation.monthly_installment_idr) }}/bln
               </div>
+            </div>
+          </div>
+
+          <!-- Regional Market Context for Selected City/Province -->
+          <div v-if="result.regional_context" style="border-top: 1px solid #E2E8F0; padding-top: 1rem;">
+            <div class="display-font" style="font-size: 0.84rem; font-weight: 800; margin-bottom: 0.45rem;">
+              Informasi Pasar Daerah: {{ result.regional_context.city }}, {{ result.regional_context.province }}
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.82rem; color: var(--text-700);">
+              <div>• Jaringan Dealer: <strong>{{ result.regional_context.primary_dealer }}</strong></div>
+              <div>• Rata-rata Harga Mobil Daerah: <strong class="mono">{{ formatIDR(result.regional_context.avg_vehicle_price_idr) }}</strong></div>
+              <div>• Mobil Terpopuler Daerah: <strong>{{ result.regional_context.top_brand }} {{ result.regional_context.top_model }}</strong></div>
+              <div>• Tren Pembelian Kredit Daerah: <strong class="mono">{{ (result.regional_context.credit_share * 100).toFixed(1) }}% Pembeli</strong></div>
             </div>
           </div>
         </div>
