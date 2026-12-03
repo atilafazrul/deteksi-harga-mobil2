@@ -451,71 +451,142 @@
         </div>
       </div>
 
-      <!-- Main Featured Section: #1 Vehicle Recommendation with Real Photo -->
-      <div class="surface-card" style="margin-bottom: 1.5rem;">
-        <div class="surface-header">
-          <div class="surface-title">Unit Rekomendasi Utama Sesuai Plafon Harga &amp; Domisili</div>
-          <span class="status-pill" :class="result.best_recommendation.badge_type">
-            {{ result.best_recommendation.affordability_badge }}
-          </span>
+      <!-- Main Split Section: #1 Vehicle Recommendation + Cash vs Credit Comparison -->
+      <div class="split-grid">
+        <!-- Left: Featured Vehicle Card with Real Photo -->
+        <div class="surface-card">
+          <div class="surface-header">
+            <div class="surface-title">Unit Rekomendasi Utama Sesuai Plafon Harga &amp; Domisili</div>
+            <span class="status-pill" :class="result.best_recommendation.badge_type">
+              {{ result.best_recommendation.affordability_badge }}
+            </span>
+          </div>
+          <div class="surface-body">
+            <!-- Hero Car Visual + Title -->
+            <div class="hero-car-showcase">
+              <div class="hero-car-img-frame">
+                <img
+                  :src="getCarImageUrl(result.best_recommendation.model)"
+                  :alt="result.best_recommendation.model"
+                />
+              </div>
+              <div>
+                <div class="display-font" style="font-size: 0.78rem; font-weight: 800; color: #2563EB; text-transform: uppercase; letter-spacing: 0.04em;">
+                  {{ result.best_recommendation.company }} • Segmen {{ result.best_recommendation.brand_tier }}
+                </div>
+                <h2 class="display-font" style="font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em; margin-top: 0.1rem;">
+                  {{ result.best_recommendation.company }} {{ result.best_recommendation.model }}
+                </h2>
+                <div style="font-size: 0.85rem; color: var(--text-500); margin: 0.25rem 0 0.75rem 0;">
+                  {{ result.best_recommendation.body_style }} • Transmisi {{ result.best_recommendation.transmission }} • Mesin {{ result.best_recommendation.engine }} ({{ result.best_recommendation.powertrain_type }})
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-500);">Harga Resmi OTR</div>
+                <div class="mono" style="font-size: 1.48rem; font-weight: 800; color: #1D4ED8;">
+                  {{ formatIDR(result.best_recommendation.price_idr) }}
+                </div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%); padding: 1rem; border-radius: 10px; border: 1px solid #BAE6FD; margin-bottom: 1.15rem;">
+              <div>
+                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Uang Muka (DP {{ result.price_detection.dp_percent }}%)</div>
+                <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
+                  {{ formatIDR(result.best_recommendation.dp_idr) }}
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Pokok Pembiayaan</div>
+                <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
+                  {{ formatIDR(result.best_recommendation.loan_principal_idr) }}
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Angsuran ({{ result.price_detection.tenor_months }} Bulan)</div>
+                <div class="mono" style="font-size: 1.04rem; font-weight: 800; color: #1D4ED8; margin-top: 0.15rem;">
+                  {{ formatIDR(result.best_recommendation.monthly_installment_idr) }}/bln
+                </div>
+              </div>
+            </div>
+
+            <!-- Regional Market Context for Selected City/Province -->
+            <div v-if="result.regional_context" style="border-top: 1px solid #E2E8F0; padding-top: 1rem;">
+              <div class="display-font" style="font-size: 0.84rem; font-weight: 800; margin-bottom: 0.45rem;">
+                Informasi Pasar Daerah: {{ result.regional_context.city }}, {{ result.regional_context.province }}
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.82rem; color: var(--text-700);">
+                <div>• Jaringan Dealer: <strong>{{ result.regional_context.primary_dealer }}</strong></div>
+                <div>• Rata-rata Harga Mobil Daerah: <strong class="mono">{{ formatIDR(result.regional_context.avg_vehicle_price_idr) }}</strong></div>
+                <div>• Mobil Terpopuler Daerah: <strong>{{ result.regional_context.top_brand }} {{ result.regional_context.top_model }}</strong></div>
+                <div>• Tren Pembelian Kredit Daerah: <strong class="mono">{{ (result.regional_context.credit_share * 100).toFixed(1) }}% Pembeli</strong></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="surface-body">
-          <!-- Hero Car Visual + Title -->
-          <div class="hero-car-showcase">
-            <div class="hero-car-img-frame">
-              <img
-                :src="getCarImageUrl(result.best_recommendation.model)"
-                :alt="result.best_recommendation.model"
-              />
-            </div>
-            <div>
-              <div class="display-font" style="font-size: 0.78rem; font-weight: 800; color: #2563EB; text-transform: uppercase; letter-spacing: 0.04em;">
-                {{ result.best_recommendation.company }} • Segmen {{ result.best_recommendation.brand_tier }}
-              </div>
-              <h2 class="display-font" style="font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em; margin-top: 0.1rem;">
-                {{ result.best_recommendation.company }} {{ result.best_recommendation.model }}
-              </h2>
-              <div style="font-size: 0.85rem; color: var(--text-500); margin: 0.25rem 0 0.75rem 0;">
-                {{ result.best_recommendation.body_style }} • Transmisi {{ result.best_recommendation.transmission }} • Mesin {{ result.best_recommendation.engine }} ({{ result.best_recommendation.powertrain_type }})
-              </div>
-              <div style="font-size: 0.74rem; color: var(--text-500);">Harga Resmi OTR</div>
-              <div class="mono" style="font-size: 1.48rem; font-weight: 800; color: #1D4ED8;">
-                {{ formatIDR(result.best_recommendation.price_idr) }}
-              </div>
-            </div>
-          </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%); padding: 1rem; border-radius: 10px; border: 1px solid #BAE6FD; margin-bottom: 1.15rem;">
-            <div>
-              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Uang Muka (DP {{ result.price_detection.dp_percent }}%)</div>
-              <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
-                {{ formatIDR(result.best_recommendation.dp_idr) }}
-              </div>
-            </div>
-            <div>
-              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Pokok Pembiayaan</div>
-              <div class="mono" style="font-size: 1.02rem; font-weight: 700; margin-top: 0.15rem;">
-                {{ formatIDR(result.best_recommendation.loan_principal_idr) }}
-              </div>
-            </div>
-            <div>
-              <div style="font-size: 0.74rem; color: var(--text-500); font-weight: 600;">Angsuran ({{ result.price_detection.tenor_months }} Bulan)</div>
-              <div class="mono" style="font-size: 1.04rem; font-weight: 800; color: #1D4ED8; margin-top: 0.15rem;">
-                {{ formatIDR(result.best_recommendation.monthly_installment_idr) }}/bln
-              </div>
-            </div>
+        <!-- Right: Cash vs Credit Comparison & Best Recommendation -->
+        <div v-if="cashVsCredit" class="surface-card">
+          <div class="surface-header">
+            <div class="surface-title">Perbandingan Tunai (Cash) vs Kredit</div>
+            <span class="status-pill" :class="cashVsCredit.preferCash ? 'ideal' : 'moderate'" style="background: #DBEAFE; color: #1E40AF; border-color: #93C5FD;">
+              Disarankan: {{ cashVsCredit.winnerLabel }}
+            </span>
           </div>
+          <div class="surface-body" style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <!-- Tunai (Cash) Box -->
+              <div
+                style="padding: 0.95rem; border-radius: 12px; border: 1.5px solid;"
+                :style="cashVsCredit.preferCash ? 'background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border-color: #10B981;' : 'background: #F8FAFC; border-color: #E2E8F0;'"
+              >
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <span class="display-font" style="font-weight: 800; font-size: 0.92rem; color: #0F172A;">Tunai (Cash)</span>
+                  <span v-if="cashVsCredit.preferCash" style="font-size: 0.68rem; font-weight: 800; background: #10B981; color: #FFFFFF; padding: 0.15rem 0.5rem; border-radius: 99px;">TERBAIK</span>
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-500);">Total Pembayaran</div>
+                <div class="mono" style="font-size: 1.02rem; font-weight: 800; color: #0F172A; margin-bottom: 0.45rem;">
+                  {{ formatIDR(cashVsCredit.cashTotal) }}
+                </div>
+                <div style="font-size: 0.76rem; color: #059669; font-weight: 700; margin-bottom: 0.35rem;">
+                  ✓ Hemat Bunga: {{ formatIDR(cashVsCredit.totalInterest) }}
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-500); line-height: 1.4;">
+                  Cicilan bulanan Rp 0 (DSR 0%), BPKB langsung aman tanpa tanggungan.
+                </div>
+              </div>
 
-          <!-- Regional Market Context for Selected City/Province -->
-          <div v-if="result.regional_context" style="border-top: 1px solid #E2E8F0; padding-top: 1rem;">
-            <div class="display-font" style="font-size: 0.84rem; font-weight: 800; margin-bottom: 0.45rem;">
-              Informasi Pasar Daerah: {{ result.regional_context.city }}, {{ result.regional_context.province }}
+              <!-- Kredit Box -->
+              <div
+                style="padding: 0.95rem; border-radius: 12px; border: 1.5px solid;"
+                :style="!cashVsCredit.preferCash ? 'background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); border-color: #2563EB;' : 'background: #F8FAFC; border-color: #E2E8F0;'"
+              >
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <span class="display-font" style="font-weight: 800; font-size: 0.92rem; color: #0F172A;">Kredit ({{ result.price_detection.tenor_months }} Bln)</span>
+                  <span v-if="!cashVsCredit.preferCash" style="font-size: 0.68rem; font-weight: 800; background: #2563EB; color: #FFFFFF; padding: 0.15rem 0.5rem; border-radius: 99px;">TERBAIK</span>
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-500);">DP + Total Cicilan</div>
+                <div class="mono" style="font-size: 1.02rem; font-weight: 800; color: #1D4ED8; margin-bottom: 0.45rem;">
+                  {{ formatIDR(cashVsCredit.creditTotal) }}
+                </div>
+                <div style="font-size: 0.76rem; color: var(--text-700); font-weight: 700; margin-bottom: 0.35rem;">
+                  • Angsuran: {{ formatIDR(result.best_recommendation.monthly_installment_idr) }}/bln
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-500); line-height: 1.4;">
+                  Beban gaji (DSR) {{ result.best_recommendation.dsr_percentage }}% • Bunga {{ result.price_detection.annual_interest_rate_pct }}%/thn.
+                </div>
+              </div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.82rem; color: var(--text-700);">
-              <div>• Jaringan Dealer: <strong>{{ result.regional_context.primary_dealer }}</strong></div>
-              <div>• Rata-rata Harga Mobil Daerah: <strong class="mono">{{ formatIDR(result.regional_context.avg_vehicle_price_idr) }}</strong></div>
-              <div>• Mobil Terpopuler Daerah: <strong>{{ result.regional_context.top_brand }} {{ result.regional_context.top_model }}</strong></div>
-              <div>• Tren Pembelian Kredit Daerah: <strong class="mono">{{ (result.regional_context.credit_share * 100).toFixed(1) }}% Pembeli</strong></div>
+
+            <!-- Verdict & Recommendation Box -->
+            <div style="padding: 1rem; background: linear-gradient(135deg, #0F1E3A 0%, #1E3A8A 100%); color: #FFFFFF; border-radius: 12px;">
+              <div class="display-font" style="font-size: 0.76rem; font-weight: 800; color: #67E8F9; text-transform: uppercase; letter-spacing: 0.04em;">
+                Rekomendasi Perbandingan Terbaik
+              </div>
+              <div class="display-font" style="font-size: 0.98rem; font-weight: 800; margin-top: 0.25rem;">
+                {{ cashVsCredit.verdictTitle }}
+              </div>
+              <p style="font-size: 0.8rem; color: #E2E8F0; line-height: 1.5; margin-top: 0.35rem; margin-bottom: 0;">
+                {{ cashVsCredit.verdictReason }}
+              </p>
             </div>
           </div>
         </div>
@@ -997,6 +1068,49 @@ const filteredCatalog = computed(() => {
     const matchQ = !q || item.model.toLowerCase().includes(q) || item.company.toLowerCase().includes(q) || item.body_style.toLowerCase().includes(q)
     return matchBody && matchTier && matchQ
   })
+})
+
+const cashVsCredit = computed(() => {
+  if (!result.value || !result.value.best_recommendation) return null
+  const best = result.value.best_recommendation
+  const pd = result.value.price_detection
+  const cs = result.value.customer_summary
+
+  const cashTotal = Number(best.price_idr)
+  const creditTotal = Number(best.dp_idr) + Number(best.monthly_installment_idr) * Number(pd.tenor_months)
+  const totalInterest = Math.max(0, creditTotal - cashTotal)
+  const dsr = Number(best.dsr_percentage)
+  const pir = Number(best.price_to_income_ratio)
+
+  const preferCash = (pir < 0.80 && cs.annual_income_idr >= 450000000) || dsr > 48.0
+
+  let winnerLabel = preferCash ? 'Tunai (Cash)' : `Kredit ${pd.tenor_months} Bln`
+  let verdictTitle = ''
+  let verdictReason = ''
+
+  if (pir < 0.80 && cs.annual_income_idr >= 450000000) {
+    verdictTitle = `Lebih Baik Beli Tunai (Cash) — Hemat ${formatIDR(totalInterest)}`
+    verdictReason = `Harga mobil hanya ${pir}x pendapatan tahunan Anda. Membayar tunai menghemat biaya bunga sebesar ${formatIDR(totalInterest)} tanpa membebani arus kas bulanan.`
+  } else if (dsr <= 35.0) {
+    verdictTitle = `Lebih Baik Kredit (${pd.tenor_months} Bulan) — Arus Kas & Tabungan Aman`
+    verdictReason = `Cicilan ${formatIDR(best.monthly_installment_idr)}/bln hanya memakan ${dsr}% gaji bulanan (di bawah batas aman 35%). Dana tunai Anda tetap likuid untuk kebutuhan darurat atau investasi.`
+  } else if (dsr <= 48.0) {
+    verdictTitle = `Kredit Masih Layak, atau Pertimbangkan Tenor Lebih Panjang`
+    verdictReason = `Beban cicilan saat ini ${dsr}% dari gaji (zona moderat). Jika ingin lebih hemat bunga ${formatIDR(totalInterest)}, pilih Tunai; jika ingin cicilan lebih ringan, perpanjang tenor ke 48–60 bulan.`
+  } else {
+    verdictTitle = `Disarankan Tunai atau Perbesar DP / Perpanjang Tenor`
+    verdictReason = `Cicilan pada tenor ${pd.tenor_months} bulan mencapai ${dsr}% dari gaji (melebihi batas ideal 35%). Untuk keamanan finansial, disarankan membeli secara Tunai atau menaikkan DP / memilih tenor 48–60 bulan.`
+  }
+
+  return {
+    cashTotal,
+    creditTotal,
+    totalInterest,
+    preferCash,
+    winnerLabel,
+    verdictTitle,
+    verdictReason
+  }
 })
 
 const filteredRegions = computed(() => {
