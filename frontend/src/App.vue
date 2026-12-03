@@ -32,7 +32,7 @@
             :class="{ active: currentPage === 'catalog' }"
             @click="currentPage = 'catalog'"
           >
-            Showroom 46 Mobil
+            Showroom {{ catalog.length || 56 }} Mobil
           </button>
           <button
             class="nav-link"
@@ -675,13 +675,13 @@
     </main>
 
     <!-- =================================================================== -->
-    <!-- PAGE 3: VEHICLE CATALOG (46 MODELS WITH STUDIO PICTURES)            -->
+    <!-- PAGE 3: VEHICLE CATALOG (ALL MODELS WITH REAL PHOTOS)               -->
     <!-- =================================================================== -->
     <main v-if="currentPage === 'catalog'" class="results-shell">
       <div class="surface-card">
         <div class="surface-header">
           <div>
-            <div class="surface-title">Showroom Katalog 46 Model Mobil Resmi di Indonesia</div>
+            <div class="surface-title">Showroom Katalog {{ catalog.length || 56 }} Model Mobil Resmi di Indonesia</div>
             <div style="font-size: 0.8rem; color: var(--text-500);">Visualisasi unit &amp; harga OTR/MSRP resmi lintas 8 pabrikan otomotif (Rp 170 Juta – Rp 970 Juta)</div>
           </div>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
@@ -690,12 +690,24 @@
               type="text"
               class="input-control"
               placeholder="Cari nama mobil atau merek..."
-              style="width: 230px; padding: 0.48rem 0.8rem; font-size: 0.84rem;"
+              style="width: 210px; padding: 0.48rem 0.8rem; font-size: 0.84rem;"
             />
+            <select
+              v-model="catalogFilterBody"
+              class="select-control"
+              style="width: 170px; padding: 0.48rem 0.8rem; font-size: 0.84rem;"
+            >
+              <option value="All">Semua Jenis Bodi</option>
+              <option value="SUV">SUV</option>
+              <option value="MPV">MPV</option>
+              <option value="Hatchback">Hatchback / City</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Pickup">Pickup / Niaga</option>
+            </select>
             <select
               v-model="catalogFilterTier"
               class="select-control"
-              style="width: 185px; padding: 0.48rem 0.8rem; font-size: 0.84rem;"
+              style="width: 175px; padding: 0.48rem 0.8rem; font-size: 0.84rem;"
             >
               <option value="All">Semua Segmen Harga</option>
               <option value="Premium">Segmen Premium</option>
@@ -958,6 +970,7 @@ const isLoading = ref(false)
 const provincesMap = ref({ ...FALLBACK_38_PROVINCES })
 const catalog = ref([])
 const catalogSearch = ref('')
+const catalogFilterBody = ref('All')
 const catalogFilterTier = ref('All')
 const regionSearch = ref('')
 const analyticsData = ref(null)
@@ -1023,10 +1036,11 @@ const availableCities = computed(() => {
 
 const filteredCatalog = computed(() => {
   return catalog.value.filter(item => {
+    const matchBody = catalogFilterBody.value === 'All' || item.body_style === catalogFilterBody.value
     const matchTier = catalogFilterTier.value === 'All' || item.brand_tier === catalogFilterTier.value
     const q = catalogSearch.value.trim().toLowerCase()
     const matchQ = !q || item.model.toLowerCase().includes(q) || item.company.toLowerCase().includes(q) || item.body_style.toLowerCase().includes(q)
-    return matchTier && matchQ
+    return matchBody && matchTier && matchQ
   })
 })
 

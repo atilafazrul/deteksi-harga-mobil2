@@ -651,7 +651,7 @@ class DetectionController
         }
 
         $systemPrompt = "Anda adalah Konsultan Otomotif & Pembiayaan Cerdas dari OtoNusantara (Kelompok 6 IS411 UMN). "
-            . "Tugas Anda membantu pengguna menghitung harga mobil yang sesuai dengan gaji bulanan mereka, memilih dari 46 model mobil resmi di Indonesia "
+            . "Tugas Anda membantu pengguna menghitung harga mobil yang sesuai dengan gaji bulanan mereka, memilih dari 56 model mobil resmi di Indonesia "
             . "(Daihatsu Ayla/Sigra mulai Rp 170 Juta, Toyota Agya/Calya Rp 175-180 Juta, Honda Brio Rp 195 Juta, Toyota Avanza/Raize Rp 250-280 Juta, hingga BYD/Hyundai EV), "
             . "dan menghitung simulasi DP serta cicilan aman (Debt Service Ratio / DSR maksimal 30%-35% dari gaji bulanan).\n"
             . $contextSummary
