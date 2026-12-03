@@ -189,14 +189,15 @@ INDONESIA_38_PROVINCES = {
 emp_prov_stats = {}
 for prov, grp in df.groupby('Province'):
     valid_inc = grp.loc[grp['Annual Income'] > 0, 'Annual Income']
+    top_brand_val, top_model_val, top_body_val = grp.groupby(['Company', 'Model', 'Body Style']).size().idxmax()
     emp_prov_stats[prov] = {
         "count": int(len(grp)),
         "median_income": int(valid_inc.median()),
         "avg_price": int(grp['Price (IDR)'].mean()),
         "credit_share": float((grp['Payment_Method'] == 'Credit').mean()),
-        "top_brand": grp['Company'].mode()[0],
-        "top_model": grp['Model'].mode()[0],
-        "top_body": grp['Body Style'].mode()[0],
+        "top_brand": top_brand_val,
+        "top_model": top_model_val,
+        "top_body": top_body_val,
         "avg_deliv": float(grp['Delivery_Time_Days'].mean())
     }
 
