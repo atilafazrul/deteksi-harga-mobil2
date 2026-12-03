@@ -772,67 +772,9 @@
     </main>
 
     <!-- =================================================================== -->
-    <!-- PAGE 4: 38-PROVINCE REGIONAL MARKET INSIGHTS & MODEL EVALUATION     -->
+    <!-- PAGE 4: 38-PROVINCE REGIONAL MARKET INSIGHTS                        -->
     <!-- =================================================================== -->
     <main v-if="currentPage === 'market' && analyticsData" class="results-shell">
-      <div class="split-grid">
-        <div class="surface-card">
-          <div class="surface-header">
-            <div class="surface-title">Evaluasi Akurasi 4 Algoritma Machine Learning</div>
-            <span class="profile-chip">Holdout Test (20.047 Transaksi)</span>
-          </div>
-          <div class="table-scroll">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th>Algoritma</th>
-                  <th>Accuracy</th>
-                  <th>Precision</th>
-                  <th>Recall</th>
-                  <th>F1-Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="m in analyticsData.metrics_summary.test_metrics" :key="m['Model Algorithm']">
-                  <td class="display-font" style="font-weight: 700;">{{ m['Model Algorithm'] }}</td>
-                  <td class="mono">{{ (m.Accuracy * 100).toFixed(2) }}%</td>
-                  <td class="mono">{{ (m.Precision * 100).toFixed(2) }}%</td>
-                  <td class="mono">{{ (m.Recall * 100).toFixed(2) }}%</td>
-                  <td class="mono" style="font-weight: 700; color: #1D4ED8;">{{ (m['F1-Score'] * 100).toFixed(2) }}%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="surface-card">
-          <div class="surface-header">
-            <div class="surface-title">Hasil Optimasi Hyperparameter (RandomizedSearchCV)</div>
-            <span class="profile-chip">Model Ensemble</span>
-          </div>
-          <div class="table-scroll">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th>Model Teroptimasi</th>
-                  <th>Accuracy</th>
-                  <th>Recall</th>
-                  <th>F1-Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="t in analyticsData.metrics_summary.tuning_results" :key="t['Tuned Model']">
-                  <td class="display-font" style="font-weight: 700;">{{ t['Tuned Model'] }}</td>
-                  <td class="mono">{{ (t['Test Accuracy'] * 100).toFixed(2) }}%</td>
-                  <td class="mono">{{ (t['Test Recall'] * 100).toFixed(2) }}%</td>
-                  <td class="mono" style="font-weight: 700; color: #059669;">{{ (t['Test F1-Score'] * 100).toFixed(2) }}%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
       <div class="surface-card">
         <div class="surface-header">
           <div>
